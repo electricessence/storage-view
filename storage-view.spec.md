@@ -288,9 +288,9 @@ bash storage-view.sh . --min-percent 0
 
 ## Limits
 
-- Linux and macOS: written to run there under PowerShell 7 and guarded
-  as in R3a, but not yet run on either. Mouse clicks and the list of
-  drives are Windows-only. The test file assumes Windows paths.
+- Linux and macOS: run there under PowerShell 7, and the tests pass on
+  both in CI. The interactive screen is not covered by them. Mouse
+  clicks and the list of drives are Windows-only.
 - After following a link to a target outside the scan, going up leads
   to the target's own parent, not back to the link.
 - Sizes are logical. Compressed, sparse and cloud-only files (OneDrive

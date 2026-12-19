@@ -1,24 +1,32 @@
 # storage-view
 
-![storage-view: pure PowerShell. See your disk space.](docs/images/hero.svg)
+![storage-view: pure PowerShell, fast and easy.](docs/images/hero.svg)
 
 [![tests](https://github.com/electricessence/storage-view/actions/workflows/tests.yml/badge.svg)](https://github.com/electricessence/storage-view/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PowerShell 7+](https://img.shields.io/badge/PowerShell-7%2B-5391FE.svg)](https://learn.microsoft.com/powershell/scripting/install/installing-powershell)
 
-**Pure PowerShell.** Find out where the space on a disk went, without
-leaving the terminal: no modules to install, no binaries, nothing to build. It
+**Fast. Easy to use. Loads as you watch. Pure PowerShell.**
+
+Find out where the space on a disk went, without leaving the terminal. It
 works in the spirit of WinDirStat and ncdu, as a few plain `.ps1` files.
+
+- **Fast:** a multi-threaded scan. In our measurement, an 81,000-file folder
+  took 1.6 seconds.
+- **Easy to use:** one command to start, arrow keys or the mouse to explore,
+  and every key is named on screen.
+- **Loads dynamically:** the view opens at once and fills in while the scan
+  runs. Open folders and move around without waiting; the folder you are
+  looking at is scanned first.
+- **Pure PowerShell:** no modules to install, no binaries, nothing to build.
 
 ![The interactive view: folders as coloured blocks sized by space used, beside a ranked list.](docs/images/screenshot.svg)
 
 - **Interactive view:** blocks sized by share of space, with a ranked list
-  beside them. Open a folder to zoom in, go back up, follow links, and move
-  around while the scan is still filling in.
+  beside them. Open a folder to zoom in, go back up, and follow links.
 - **Plain-text report:** the folder tree ranked by size, the largest files,
   and the file types that take the most space.
 - **Read-only:** it never deletes, moves or opens anything.
-- **Pure PowerShell:** clone it or download it, and run it with PowerShell 7.
 
 ## Quick start
 
