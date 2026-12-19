@@ -347,6 +347,8 @@ $click = ConvertFrom-UiInput '[<0;12;5M'
 Check 'input: left press gives a click at 0-based cell' ($click.Key -eq 'Click' -and $click.Col -eq 11 -and $click.Row -eq 4)
 Check 'input: button release is ignored' ((ConvertFrom-UiInput '[<0;12;5m').Key -eq '')
 Check 'input: wheel is ignored' ((ConvertFrom-UiInput '[<64;12;5M').Key -eq '')
+Check 'input: the back button goes up' ((ConvertFrom-UiInput '[<128;12;5M').Key -eq 'Back')
+Check 'input: focus gained and lost' ((ConvertFrom-UiInput '[I').Key -eq 'FocusIn' -and (ConvertFrom-UiInput '[O').Key -eq 'FocusOut')
 Check 'input: left and right arrows do nothing' ((ConvertFrom-UiInput '[C').Key -eq '' -and (ConvertFrom-UiInput '[D').Key -eq '')
 Check 'keys: Backspace and Escape go up' ((ConvertTo-UiKey 'Backspace' $false) -eq 'Back' -and (ConvertTo-UiKey 'Escape' $false) -eq 'Back')
 Check 'keys: Ctrl+C quits, plain C does not' ((ConvertTo-UiKey 'C' $true) -eq 'Quit' -and (ConvertTo-UiKey 'C' $false) -eq '')
@@ -1086,7 +1088,14 @@ try {
         if (Test-Path -LiteralPath $into) { Remove-Item -LiteralPath $into -Recurse -Force }
     }
 
+    # "bash" may be there and still not run this script: on
+    # Windows it can be the WSL launcher, with no bash behind it.
+    $haveBash = $false
     if (Get-Command bash -ErrorAction SilentlyContinue) {
+        $null = & bash (Join-Path $toolDir 'storage-view.sh') --help 2>&1
+        $haveBash = $LASTEXITCODE -eq 0
+    }
+    if ($haveBash) {
         $sh = @(& bash (Join-Path $toolDir 'storage-view.sh') $fixture --depth 3 --min-percent 0)
         # The scanned folder's own path differs in form, so
         # compare everything except the two lines that hold it.
@@ -1095,7 +1104,7 @@ try {
         $b = & $strip $sh
         Check 'report: bash script prints the same report' (($a -join "`n") -eq ($b -join "`n")) "ps $($a.Count) lines, sh $($b.Count) lines"
     } else {
-        Write-Output 'skip  report: bash not found, parity not checked'
+        Write-Output 'skip  report: no working bash, parity not checked'
     }
 } finally {
     if (Test-Path -LiteralPath $fixture) { Remove-Item -LiteralPath $fixture -Recurse -Force }

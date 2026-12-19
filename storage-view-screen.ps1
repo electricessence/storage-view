@@ -55,6 +55,11 @@ function Start-SvView {
     $stdin = [IntPtr]::Zero
     $oldMode = [uint32]0
     $mouseOn = $false
+    # The mouse's back button. Windows terminals do not pass it
+    # on, so it is read from Windows while this window has focus.
+    $buttons = $null
+    $focused = $true
+    $backWasDown = $false
     # Everything that changes the terminal happens inside this
     # try, and finally puts all of it back, on quit or error.
     try {
@@ -76,9 +81,17 @@ function Start-SvView {
                 }
             } catch { $mouseOn = $false }
         }
+        if ($mouseOn) {
+            try {
+                $buttons = Add-Type -Namespace StorageView -Name NativeMouse -PassThru -MemberDefinition @'
+[DllImport("user32.dll")] public static extern short GetAsyncKeyState(int key);
+'@
+            } catch { $buttons = $null }
+        }
         [Console]::TreatControlCAsInput = $true
         [Console]::Out.Write("$esc[?1049h$esc[?25l")
-        if ($mouseOn) { [Console]::Out.Write("$esc[?1000h$esc[?1006h") }
+        # 1004: the terminal says when it gains or loses focus.
+        if ($mouseOn) { [Console]::Out.Write("$esc[?1000h$esc[?1006h$esc[?1004h") }
 
         # The first scan. The view opens on it at once and
         # shows it as it grows.
@@ -124,13 +137,29 @@ function Start-SvView {
                 $dirty = $false
                 $sinceFrame.Restart()
             }
-            if (-not [Console]::KeyAvailable) {
-                if ($null -eq $job) { Start-Sleep -Milliseconds 40 }
-                elseif (-not $came) { Start-Sleep -Milliseconds 10 }
-                continue
+            # 5 is the back button; a negative answer means down.
+            $backPressed = $false
+            if ($null -ne $buttons) {
+                $down = $buttons::GetAsyncKeyState(5) -lt 0
+                $backPressed = $down -and -not $backWasDown -and $focused
+                $backWasDown = $down
             }
-            $action = Read-UiAction
+            if ($backPressed) {
+                # A stray thumb must not quit: during the first
+                # scan, going up from the top would.
+                if ($null -ne $job -and $null -eq $fallback -and $state.Node -eq 0) { continue }
+                $action = @{ Key = 'Back'; Col = -1; Row = -1 }
+            } else {
+                if (-not [Console]::KeyAvailable) {
+                    if ($null -eq $job) { Start-Sleep -Milliseconds 40 }
+                    elseif (-not $came) { Start-Sleep -Milliseconds 10 }
+                    continue
+                }
+                $action = Read-UiAction
+            }
             if ($action.Key -eq '') { continue }
+            if ($action.Key -eq 'FocusIn') { $focused = $true; continue }
+            if ($action.Key -eq 'FocusOut') { $focused = $false; continue }
             $target = -1
             if ($action.Key -eq 'Click') {
                 $target = Get-UiHit $tree $state $w $h $action.Col $action.Row
@@ -211,7 +240,7 @@ function Start-SvView {
     } finally {
         # Leaving in the middle of a scan: stop its workers.
         if ($null -ne $job) { try { Stop-SvScan $job.Session } catch { } }
-        if ($mouseOn) { [Console]::Out.Write("$esc[?1006l$esc[?1000l") }
+        if ($mouseOn) { [Console]::Out.Write("$esc[?1004l$esc[?1006l$esc[?1000l") }
         [Console]::Out.Write("$esc[0m$esc[?25h$esc[?1049l")
         [Console]::TreatControlCAsInput = $oldCtrlC
         if ($mouseOn) { [void]$native::SetConsoleMode($stdin, $oldMode) }

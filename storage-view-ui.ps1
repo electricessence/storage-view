@@ -504,17 +504,22 @@ function ConvertTo-UiKey {
 }
 
 # Terminal escape sequence (the part after ESC) -> action.
-# Covers arrow keys and a left mouse press in SGR form,
-# "[<0;col;rowM". Returns @{ Key; Col; Row }, Key '' if unknown.
+# Covers arrow keys, a left or back-button mouse press in SGR
+# form, "[<0;col;rowM", and the window gaining or losing focus.
+# Returns @{ Key; Col; Row }, Key '' if unknown.
 function ConvertFrom-UiInput {
     param([string]$Sequence)
 
     $none = @{ Key = ''; Col = -1; Row = -1 }
     if ($Sequence -cmatch '^(\[|O)A$') { return @{ Key = 'Up'; Col = -1; Row = -1 } }
     if ($Sequence -cmatch '^(\[|O)B$') { return @{ Key = 'Down'; Col = -1; Row = -1 } }
+    if ($Sequence -cmatch '^\[I$') { return @{ Key = 'FocusIn'; Col = -1; Row = -1 } }
+    if ($Sequence -cmatch '^\[O$') { return @{ Key = 'FocusOut'; Col = -1; Row = -1 } }
     if ($Sequence -cmatch '^\[<(\d+);(\d+);(\d+)M$') {
-        # Button 0 is the left button. Anything else (wheel,
+        # Button 0 is the left button and 128 the back button,
+        # which only some terminals send. Anything else (wheel,
         # right button, drag) is ignored.
+        if ([int]$Matches[1] -eq 128) { return @{ Key = 'Back'; Col = -1; Row = -1 } }
         if ([int]$Matches[1] -ne 0) { return $none }
         return @{ Key = 'Click'; Col = [int]$Matches[2] - 1; Row = [int]$Matches[3] - 1 }
     }

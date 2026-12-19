@@ -205,7 +205,9 @@ anything.
 - R16. Mouse, on Windows unless `-NoMouse`: a click on a block or a
   list row opens it at once and never moves the highlight. A click on
   the `.. up` row, or on Backspace, F, Q or R in the key line, does
-  what that key does.
+  what that key does. The mouse's back button does what Backspace
+  does while the terminal window has focus, except that during the
+  first scan it never cancels the scan from the top folder.
 - R17. On quit, and on any error, the terminal is put back as it was:
   the previous screen contents, the cursor, Ctrl+C and the console
   input mode.

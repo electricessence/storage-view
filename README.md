@@ -106,7 +106,7 @@ File types
 | Q / Ctrl+C | Quit. |
 
 On Windows, you can also click a block, a list row, a folder name in the top
-line, or a key hint.
+line, or a key hint. The mouse's back button goes up one level.
 
 ## Options
 
