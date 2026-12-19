@@ -43,5 +43,6 @@ jobs:
           $report = pwsh -Command "storage-view '$repo' -Depth 1"
           if ($LASTEXITCODE -ne 0 -or -not ($report -match '^Storage view:')) { throw 'storage-view did not run by name' }
           pwsh -NoProfile -File "$repo/install.ps1" -Uninstall
+          if ($IsWindows -and $null -ne [Environment]::GetEnvironmentVariable('STORAGE_VIEW_REFRESH', 'User')) { throw 'the installer left a variable behind' }
           $left = if ($IsWindows) { [Environment]::GetEnvironmentVariable('Path', 'User') } else { Get-Content $PROFILE.CurrentUserAllHosts -Raw }
           if ($left -match 'storage-view[\\/]?(;|''|$)') { throw "uninstall left it on PATH: $left" }

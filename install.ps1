@@ -49,7 +49,8 @@ function Set-UserPath([string]$Folder, [bool]$Present) {
     } finally { $key.Dispose() }
     # Deleting a variable that is not there changes nothing, but
     # tells running programs to read the environment again.
-    [Environment]::SetEnvironmentVariable('STORAGE_VIEW_REFRESH', $null, 'User')
+    # [NullString], because $null arrives as "" and would create it.
+    [Environment]::SetEnvironmentVariable('STORAGE_VIEW_REFRESH', [NullString]::Value, 'User')
     return $true
 }
 
