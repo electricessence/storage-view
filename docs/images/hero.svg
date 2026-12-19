@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 260" role="img" aria-labelledby="t d">
+  <title id="t">storage-view</title>
+  <desc id="d">Pure PowerShell. See your disk space. A disk drawn as coloured blocks sized by the space each folder takes: Games, Videos, Projects, VMs, Photos and others.</desc>
+  <style>
+    :root { --bg1: #eef2f7; --bg2: #e1e7f0; --edge: #cdd6e2; --ink: #263040; --ink2: #3c4759; --at: #2b5ea8; --glass: #f7f9fc; --gline: #b9c4d3; --on: #16202e;
+      --c1: #8fb0d2; --c2: #abca8b; --c3: #e5ab8b; --c4: #c8abc8; --c5: #8ecaca; --c6: #e3c78d; --c7: #e59a9a; --c8: #c3ccd9; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg1: #1b2434; --bg2: #222c40; --edge: #34425a; --ink: #d6dee9; --ink2: #b4bfcf; --at: #8fbaf0; --glass: #2b3850; --gline: #4b5b77; --on: #0d121b;
+        --c1: #5f87af; --c2: #87af5f; --c3: #d7875f; --c4: #af87af; --c5: #5fafaf; --c6: #d7af5f; --c7: #d75f5f; --c8: #76839a; }
+    }
+    .s1 { stop-color: var(--bg1); } .s2 { stop-color: var(--bg2); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: var(--ink); }
+    .name { font-size: 54px; font-weight: 700; letter-spacing: -.5px; }
+    .acc { fill: var(--at); }
+    .tag { font-size: 30px; fill: var(--ink2); }
+    .mono { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, Menlo, monospace; font-size: 19px; fill: var(--ink2); }
+    .gf { fill: var(--glass); fill-opacity: .7; stroke: var(--gline); stroke-width: 2; }
+    .b text { font-size: 17px; font-weight: 600; fill: var(--on); }
+    .b text.sz { font-size: 14px; font-weight: 400; }
+    .c1 { fill: var(--c1); } .c2 { fill: var(--c2); } .c3 { fill: var(--c3); } .c4 { fill: var(--c4); }
+    .c5 { fill: var(--c5); } .c6 { fill: var(--c6); } .c7 { fill: var(--c7); } .c8 { fill: var(--c8); }
+    .b { animation: in .7s ease-out both; }
+    @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .b { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="1278" height="258" rx="16" fill="url(#bg)" stroke="var(--edge)" stroke-width="2"/>
+
+  <g transform="translate(48 52)">
+    <rect class="c1" width="34" height="56" rx="5"/><rect class="c2" x="38" width="22" height="31" rx="5"/><rect class="c3" x="38" y="35" width="22" height="21" rx="5"/>
+  </g>
+  <text class="name" x="124" y="98">storage<tspan class="acc">-view</tspan></text>
+  <text class="tag" x="49" y="154"><tspan class="acc" font-weight="700">Pure PowerShell.</tspan> See your disk space.</text>
+  <rect class="gf" x="48" y="182" width="480" height="42" rx="10"/>
+  <text class="mono" x="66" y="209"><tspan class="acc">pwsh</tspan> storage-view.ps1 C:\ -Interactive</text>
+
+  <g class="b" style="animation-delay:.05s"><rect class="c1" x="590" y="28" width="236" height="204" rx="8"/><text x="604" y="54">Games</text><text class="sz" x="604" y="74">212.4 GB</text></g>
+  <g class="b" style="animation-delay:.15s"><rect class="c2" x="832" y="28" width="220" height="118" rx="8"/><text x="846" y="54">Videos</text><text class="sz" x="846" y="74">148.9 GB</text></g>
+  <g class="b" style="animation-delay:.25s"><rect class="c3" x="832" y="152" width="220" height="80" rx="8"/><text x="846" y="178">Projects</text><text class="sz" x="846" y="198">96.3 GB</text></g>
+  <g class="b" style="animation-delay:.35s"><rect class="c4" x="1058" y="28" width="174" height="80" rx="8"/><text x="1072" y="54">VMs</text><text class="sz" x="1072" y="74">74.0 GB</text></g>
+  <g class="b" style="animation-delay:.45s"><rect class="c5" x="1058" y="114" width="100" height="72" rx="8"/><text x="1072" y="140">Photos</text><text class="sz" x="1072" y="160">58.7 GB</text></g>
+  <g class="b" style="animation-delay:.55s"><rect class="c6" x="1164" y="114" width="68" height="72" rx="8"/><text x="1174" y="140">Users</text></g>
+  <g class="b" style="animation-delay:.65s"><rect class="c7" x="1058" y="192" width="100" height="40" rx="8"/><text x="1072" y="218">Windows</text></g>
+  <g class="b" style="animation-delay:.75s"><rect class="c8" x="1164" y="192" width="68" height="40" rx="8"/></g>
+</svg>

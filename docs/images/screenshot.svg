@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 932 594" role="img" aria-labelledby="t d">
+  <title id="t">storage-view, interactive view</title>
+  <desc id="d">A terminal showing a drive as coloured blocks sized by the space each folder takes, beside a list of the same folders ranked largest first. Games is the largest, then Videos, Projects and VMs.</desc>
+  <rect x="1" y="1" width="930" height="592" rx="12" fill="#151b26" stroke="#3a4760" stroke-width="2"/>
+  <circle cx="22" cy="20" r="6" fill="#d75f5f"/><circle cx="42" cy="20" r="6" fill="#d7af5f"/><circle cx="62" cy="20" r="6" fill="#87af5f"/>
+  <g font-family="ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'DejaVu Sans Mono', monospace" font-size="15">
+  <rect x="16" y="84" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="103" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="122" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="122" width="18" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="141" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="141" width="18" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="16" y="160" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="160" width="18" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="16" y="179" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="179" width="18" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="198" width="495" height="19" fill="#5f87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="198" width="18" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="16" y="217" width="495" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="547" y="217" width="18" height="19" fill="#d7af5f" shape-rendering="crispEdges"/>
+  <rect x="16" y="236" width="495" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="547" y="236" width="18" height="19" fill="#d75f5f" shape-rendering="crispEdges"/>
+  <rect x="16" y="255" width="495" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="547" y="255" width="18" height="19" fill="#8787af" shape-rendering="crispEdges"/>
+  <rect x="16" y="274" width="495" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="547" y="274" width="18" height="19" fill="#767676" shape-rendering="crispEdges"/>
+  <rect x="16" y="293" width="495" height="19" fill="#87af5f" shape-rendering="crispEdges"/>
+  <rect x="547" y="293" width="18" height="19" fill="#767676" shape-rendering="crispEdges"/>
+  <rect x="16" y="312" width="279" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="304" y="312" width="207" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="547" y="312" width="18" height="19" fill="#767676" shape-rendering="crispEdges"/>
+  <rect x="16" y="331" width="279" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="304" y="331" width="207" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="350" width="279" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="304" y="350" width="207" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="369" width="279" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="304" y="369" width="207" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="388" width="279" height="19" fill="#d7875f" shape-rendering="crispEdges"/>
+  <rect x="304" y="388" width="207" height="19" fill="#af87af" shape-rendering="crispEdges"/>
+  <rect x="16" y="407" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="407" width="207" height="19" fill="#d7af5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="407" width="108" height="19" fill="#8787af" shape-rendering="crispEdges"/>
+  <rect x="16" y="426" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="426" width="207" height="19" fill="#d7af5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="426" width="108" height="19" fill="#8787af" shape-rendering="crispEdges"/>
+  <rect x="16" y="445" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="445" width="207" height="19" fill="#d7af5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="445" width="108" height="19" fill="#8787af" shape-rendering="crispEdges"/>
+  <rect x="16" y="464" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="464" width="207" height="19" fill="#d75f5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="464" width="108" height="19" fill="#8787af" shape-rendering="crispEdges"/>
+  <rect x="16" y="483" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="483" width="207" height="19" fill="#d75f5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="483" width="108" height="19" fill="#767676" shape-rendering="crispEdges"/>
+  <rect x="16" y="502" width="162" height="19" fill="#5fafaf" shape-rendering="crispEdges"/>
+  <rect x="187" y="502" width="207" height="19" fill="#d75f5f" shape-rendering="crispEdges"/>
+  <rect x="403" y="502" width="108" height="19" fill="#767676" shape-rendering="crispEdges"/>
+  <text x="16" y="60" textLength="108" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">storage-view</text>
+  <text x="142" y="60" textLength="774" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">D:\                                                          707.3 GB  100.0% of total</text>
+  <text x="16" y="79" textLength="900" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">----------------------------------------------------------------------------------------------------</text>
+  <text x="25" y="98" textLength="45" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Games</text>
+  <text x="547" y="98" textLength="243" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">Folders here, largest first</text>
+  <text x="25" y="117" textLength="135" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">212.4 GB  30.0%</text>
+  <text x="574" y="117" textLength="243" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">.. up to the list of drives</text>
+  <text x="583" y="136" textLength="198" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">30.0%  212.4 GB  Games</text>
+  <text x="583" y="155" textLength="207" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">21.1%  148.9 GB  Videos</text>
+  <text x="583" y="174" textLength="225" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">13.6%   96.3 GB  Projects</text>
+  <text x="583" y="193" textLength="180" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">10.5%   74.0 GB  VMs</text>
+  <text x="592" y="212" textLength="198" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">8.3%   58.7 GB  Photos</text>
+  <text x="25" y="231" textLength="54" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Videos</text>
+  <text x="592" y="231" textLength="189" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">5.8%   41.2 GB  Users</text>
+  <text x="25" y="250" textLength="135" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">148.9 GB  21.1%</text>
+  <text x="592" y="250" textLength="207" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">4.8%   33.6 GB  Windows</text>
+  <text x="592" y="269" textLength="261" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">3.9%   27.9 GB  Program Files</text>
+  <text x="592" y="288" textLength="189" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">1.4%    9.8 GB  Music</text>
+  <text x="592" y="307" textLength="180" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">0.4%    3.1 GB  Temp</text>
+  <text x="25" y="326" textLength="72" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Projects</text>
+  <text x="313" y="326" textLength="27" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">VMs</text>
+  <text x="592" y="326" textLength="189" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">0.2%    1.4 GB  Tools</text>
+  <text x="25" y="345" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">96.3 GB  13.6%</text>
+  <text x="313" y="345" textLength="126" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">74.0 GB  10.5%</text>
+  <text x="25" y="421" textLength="54" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Photos</text>
+  <text x="196" y="421" textLength="45" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Users</text>
+  <text x="412" y="421" textLength="90" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Program ..</text>
+  <text x="25" y="440" textLength="117" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">58.7 GB  8.3%</text>
+  <text x="196" y="440" textLength="117" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">41.2 GB  5.8%</text>
+  <text x="412" y="440" textLength="63" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">27.9 GB</text>
+  <text x="196" y="478" textLength="63" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">Windows</text>
+  <text x="196" y="497" textLength="117" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">33.6 GB  4.8%</text>
+  <text x="412" y="497" textLength="90" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">(3 small..</text>
+  <text x="412" y="516" textLength="63" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#000000">14.3 GB</text>
+  <text x="16" y="535" textLength="900" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">----------------------------------------------------------------------------------------------------</text>
+  <text x="16" y="554" textLength="279" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d6dee9">D:\   Up or Down picks a folder</text>
+  <text x="16" y="573" textLength="63" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">Up/Down</text>
+  <text x="88" y="573" textLength="36" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">move</text>
+  <text x="151" y="573" textLength="45" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">Enter</text>
+  <text x="205" y="573" textLength="36" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">open</text>
+  <text x="268" y="573" textLength="81" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">Backspace</text>
+  <text x="358" y="573" textLength="18" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">up</text>
+  <text x="403" y="573" textLength="9" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">F</text>
+  <text x="421" y="573" textLength="117" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">largest files</text>
+  <text x="565" y="573" textLength="9" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">Q</text>
+  <text x="583" y="573" textLength="36" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">quit</text>
+  <text x="646" y="573" textLength="9" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#d7af5f">R</text>
+  <text x="664" y="573" textLength="54" lengthAdjust="spacingAndGlyphs" xml:space="preserve" fill="#8a8a8a">rescan</text>
+  </g>
+</svg>

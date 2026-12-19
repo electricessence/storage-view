@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # The bash report needs GNU find, which macOS does not ship.
+      - name: Install GNU find
+        if: runner.os == 'macOS'
+        run: |
+          brew install findutils
+          echo "$(brew --prefix findutils)/libexec/gnubin" >> "$GITHUB_PATH"
+
+      - name: Run tests
+        shell: pwsh
+        run: ./tests/run-tests.ps1
