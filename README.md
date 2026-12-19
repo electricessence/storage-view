@@ -1,6 +1,6 @@
 # storage-view
 
-![storage-view: pure PowerShell, fast and easy.](docs/images/hero.svg)
+<picture><img alt="storage-view: pure PowerShell, fast and easy." src="docs/images/hero.svg" width="100%"></picture>
 
 [![tests](https://github.com/electricessence/storage-view/actions/workflows/tests.yml/badge.svg)](https://github.com/electricessence/storage-view/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -20,7 +20,7 @@ works in the spirit of WinDirStat and ncdu, as a few plain `.ps1` files.
   looking at is scanned first.
 - **Pure PowerShell:** no modules to install, no binaries, nothing to build.
 
-![The interactive view: folders as coloured blocks sized by space used, beside a ranked list.](docs/images/screenshot.svg)
+<picture><img alt="The interactive view: folders as coloured blocks sized by space used, beside a ranked list." src="docs/images/screenshot.svg" width="100%"></picture>
 
 - **Interactive view:** blocks sized by share of space, with a ranked list
   beside them. Open a folder to zoom in, go back up, and follow links.
