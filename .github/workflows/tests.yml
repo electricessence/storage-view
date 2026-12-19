@@ -29,3 +29,19 @@ jobs:
       - name: Run tests
         shell: pwsh
         run: ./tests/run-tests.ps1
+
+      # The part the tests leave alone, because it changes PATH:
+      # install, run by name from another folder, uninstall.
+      - name: Install, run by name, uninstall
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File ./install.ps1
+          if ($IsWindows) { $env:PATH += ';' + [Environment]::GetEnvironmentVariable('Path', 'User') }
+          $repo = $PWD.Path
+          Set-Location $HOME
+          # Linux and macOS find it through the profile, so load it.
+          $report = pwsh -Command "storage-view '$repo' -Depth 1"
+          if ($LASTEXITCODE -ne 0 -or -not ($report -match '^Storage view:')) { throw 'storage-view did not run by name' }
+          pwsh -NoProfile -File "$repo/install.ps1" -Uninstall
+          $left = if ($IsWindows) { [Environment]::GetEnvironmentVariable('Path', 'User') } else { Get-Content $PROFILE.CurrentUserAllHosts -Raw }
+          if ($left -match 'storage-view[\\/]?(;|''|$)') { throw "uninstall left it on PATH: $left" }

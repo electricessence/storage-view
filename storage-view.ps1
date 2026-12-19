@@ -200,5 +200,5 @@ if ($skipped -gt 0) {
 
 # A file name can hold control characters, which a terminal
 # would obey. Show them as "?".
-$out | ForEach-Object { [Console]::Out.WriteLine(($_ -replace '\p{Cc}', '?')) }
+$out | ForEach-Object { $_ -replace '\p{Cc}', '?' }
 exit 0

@@ -28,12 +28,31 @@ works in the spirit of WinDirStat and ncdu, as a few plain `.ps1` files.
   and the file types that take the most space.
 - **Read-only:** it never deletes, moves or opens anything.
 
-## Quick start
+## Install
 
 ```sh
 git clone https://github.com/electricessence/storage-view.git
 cd storage-view
 ```
+
+```powershell
+pwsh install.ps1
+```
+
+Then, in a new PowerShell terminal, from any folder:
+
+```powershell
+storage-view -Interactive        # this folder
+storage-view C:\ -Depth 3        # report
+```
+
+It copies the scripts to a folder of your own and adds it to your PATH (on
+Linux and macOS, through a line in your PowerShell profile). No administrator
+rights are needed. To update, `git pull` and install again; to remove it, run
+`pwsh install.ps1 -Uninstall`. `-Destination` picks another folder, and
+`-NoPath` leaves PATH alone.
+
+## Run without installing
 
 ```powershell
 pwsh storage-view.ps1 $HOME -Interactive   # interactive view

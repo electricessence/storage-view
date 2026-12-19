@@ -1066,6 +1066,26 @@ try {
     $said = (& pwsh -NoProfile -File (Join-Path $toolDir 'storage-view.ps1') $fixture -NoMouse 2>&1 | Out-String).Trim()
     Check 'interactive: -NoMouse alone is an error' ($LASTEXITCODE -eq 1 -and $said -eq 'Error: -NoMouse only works with -Interactive') $said
 
+    # Installed to another folder, without touching PATH.
+    $into = Join-Path $fixture '..' "storage-view-install-$PID"
+    $into = [System.IO.Path]::GetFullPath($into)
+    try {
+        $null = & pwsh -NoProfile -File (Join-Path $toolDir 'install.ps1') -Destination $into -NoPath
+        Check 'install: exits 0' ($LASTEXITCODE -eq 0)
+        # Run twice in one session, piped, as someone at a prompt would.
+        $command = "`$a = @(& '$into/storage-view.ps1' '$fixture' -Depth 3 -MinPercent 0); " +
+        "`$b = @(& '$into/storage-view.ps1' '$fixture' -Depth 3 -MinPercent 0); `$a; `$b"
+        $twice = @(& pwsh -NoProfile -Command $command)
+        Check 'install: the installed copy gives the same report, twice, down the pipeline' (
+            ($twice -join "`n") -ceq (($ps + $ps) -join "`n")) "$($twice.Count) lines"
+        Set-Content -LiteralPath (Join-Path $into 'mine.txt') -Value 'keep'
+        $null = & pwsh -NoProfile -File (Join-Path $toolDir 'install.ps1') -Destination $into -NoPath -Uninstall
+        Check 'uninstall: removes its own files and nothing else' (
+            (@(Get-ChildItem -LiteralPath $into -Force).Name -join ',') -eq 'mine.txt')
+    } finally {
+        if (Test-Path -LiteralPath $into) { Remove-Item -LiteralPath $into -Recurse -Force }
+    }
+
     if (Get-Command bash -ErrorAction SilentlyContinue) {
         $sh = @(& bash (Join-Path $toolDir 'storage-view.sh') $fixture --depth 3 --min-percent 0)
         # The scanned folder's own path differs in form, so

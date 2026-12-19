@@ -212,8 +212,22 @@ anything.
 - R18. A window under 60 columns by 15 rows shows one line asking for a
   larger window. Resizing redraws.
 
-## Output
+## Installing
 
+`install.ps1` makes `storage-view` a command in any folder, for the current
+user only.
+
+- I1. Copy the four `.ps1` files of the tool and the licence to
+  `-Destination` (default: `%LOCALAPPDATA%\Programs\storage-view` on
+  Windows, `~/.local/share/storage-view` elsewhere). Running again
+  replaces them.
+- I2. Put that folder on PATH unless `-NoPath`: on Windows the user PATH,
+  leaving other entries unexpanded; elsewhere one marked line in the
+  PowerShell profile.
+- I3. `-Uninstall` removes only the files it installs. The folder and the
+  PATH entry go only when nothing else is left in the folder.
+
+## Output
 Report mode prints plain text on stdout. Names are printed as they are, except
 control characters, which show as `?`. Sizes use 1024-based units with one
 decimal place (`B`, `KB`, `MB`, `GB`, `TB`, `PB`).

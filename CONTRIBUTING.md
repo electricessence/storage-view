@@ -5,6 +5,7 @@
 | File | What it holds |
 | --- | --- |
 | `storage-view.ps1` | Options and the report. |
+| `install.ps1` | Install and uninstall. A new script the tool loads must be added to its `$files`. |
 | `storage-view-screen.ps1` | The interactive screen loop. The only file that touches the console. |
 | `storage-view-ui.ps1` | What to draw and what each key does. No console or disk access. |
 | `storage-view-scan.ps1` | The threaded scan and the in-session cache. Reads the disk only. |
